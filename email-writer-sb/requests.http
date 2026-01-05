@@ -1,0 +1,7 @@
+POST http://localhost:8080/api/email/generate
+Content-Type: application/json
+
+{
+    "emailContent": "Hello thank you for reaching out to me",
+    "tone": "friendly"
+}
