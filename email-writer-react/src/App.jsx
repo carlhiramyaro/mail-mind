@@ -22,18 +22,20 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   const handleSubmit = async () => {
     setLoading(true);
     setError("");
     try {
-      const response = await axios.post(
-        "http://localhost:8080/api/email/generate",
-        { emailContent, tone }
-      );
+      const response = await axios.post(`${API_URL}/email/generate`, {
+        emailContent,
+        tone,
+      });
       setGeneratedReply(
         typeof response.data === "string"
           ? response.data
-          : JSON.stringify(response.data)
+          : JSON.stringify(response.data),
       );
     } catch (error) {
       setError("Failed to generate emailreply.Please try again");
